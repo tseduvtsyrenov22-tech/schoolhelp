@@ -233,6 +233,128 @@
     h1 { font-size: 1.5rem; }
     .card { padding: 24px 20px; }
   }
+  /* ===== Информационные секции ===== */
+.info-section {
+  max-width: 560px;
+  margin: 0 auto 40px;
+  padding: 0 8px;
+}
+.info-section h2 {
+  font-size: 1.4rem;
+  margin: 24px 0 12px;
+}
+.info-intro {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.info-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 12px rgba(45, 55, 67, 0.06);
+}
+.info-icon { font-size: 1.6rem; margin-bottom: 8px; }
+.info-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.info-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+.bully-types {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.bully-types li {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(45, 55, 67, 0.04);
+}
+
+.myths {
+  background: #F1EFE9;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.myths h3 { margin: 0 0 12px; font-size: 1.05rem; }
+.myth-row {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.myth-label {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.myth-false { background: #F7E5E3; color: #7A3830; }
+.myth-true { background: #E4F0EC; color: #1F4A42; }
+
+.accordion {
+  background: var(--card);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(45, 55, 67, 0.04);
+  overflow: hidden;
+}
+.accordion summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  list-style: none;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after {
+  content: '+';
+  float: right;
+  color: var(--accent);
+  font-weight: 700;
+}
+.accordion[open] summary::after { content: '–'; }
+.accordion p {
+  padding: 0 18px 16px;
+  margin: 0;
+  font-size: 0.92rem;
+  color: #4A5560;
+}
+
+.info-parents {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 12px rgba(45, 55, 67, 0.06);
+}
+.info-parents h2 { margin-top: 0; }
+.signs-list {
+  padding-left: 20px;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+.signs-list li { margin-bottom: 6px; }
+.signs-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .info-cards { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -294,6 +416,81 @@
 
   <div id="status" class="status"></div>
 </div>
+  
+
+<div class="info-section">
+  <h2>Что такое буллинг</h2>
+  <p class="info-intro">
+    Буллинг — это не «посмеялся и забылось». Это когда кто-то систематически и
+    намеренно обижает того, кто не может дать отпор.
+  </p>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-icon">🔁</div>
+      <h3>Повторяется</h3>
+      <p>Однократная ссора — ещё не буллинг. Буллинг — это действия, которые повторяются раз за разом.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">⚖️</div>
+      <h3>Неравные силы</h3>
+      <p>Обижают того, кто слабее: его меньше, он новенький, он «другой». Драться «на равных» — не про это.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🎯</div>
+      <h3>Намеренность</h3>
+      <p>Цель — унизить, изолировать, причинить боль. Не «шутка», которую «все не поняли», а планамый урон.</p>
+    </div>
+  </div>
+
+  <h2>Каким он бывает</h2>
+  <ul class="bully-types">
+    <li><b>Физический</b> — толчки, пинки, порча вещей, «случайные» удары.</li>
+    <li><b>Словесный</b> — обзывания, насмешки, унизительные комментарии, угрозы.</li>
+    <li><b>Социальный</b> — бойкот, сплетни, изоляция из класса, «с ним нельзя дружить».</li>
+    <li><b>Кибербуллинг</b> — травля в чатах и соцсетях: скриншоты, высмеивание в групповых беседах, угрозы в личке.</li>
+  </ul>
+
+  <div class="myths">
+    <h3>Мифы о буллинге</h3>
+    <div class="myth-row"><span class="myth-label myth-false">Миф</span> «Сам виноват — надо было держаться подальше»</div>
+    <div class="myth-row"><span class="myth-label myth-true">Факт</span> Причина травли всегда в том, кто травит, а не в жертве.</div>
+    <div class="myth-row"><span class="myth-label myth-false">Миф</span> «Само пройдёт, надо перетерпеть»</div>
+    <div class="myth-row"><span class="myth-label myth-true">Факт</span> Без вмешательства взрослых буллинг обычно не заканчивается — только усиливается.</div>
+    <div class="myth-row"><span class="myth-label myth-false">Миф</span> «Расскажешь — станет хуже»</div>
+    <div class="myth-row"><span class="myth-label myth-true">Факт</span> Рассказать — самое сложное и самое правильное действие. Именно с этого травля чаще всего останавливается.</div>
+  </div>
+
+  <details class="accordion">
+    <summary>Как понять, что это буллинг, а не ссора?</summary>
+    <p>Задай себе три вопроса: это происходит не первый раз? человек обижает намеренно? тебе страшно или неприятно идти туда, где это случается? Если на все три — «да», это похоже на буллинг, и о нём стоит рассказать.</p>
+  </details>
+  <details class="accordion">
+    <summary>Что делать, если травят меня</summary>
+    <p>Не держи это в себе: расскажи взрослому, которому доверяешь, — родителю, классному руководителю, куратору этого проекта. Сохрани доказательства (скриншоты сообщений, фото). Веди себя спокойно рядом с обидчиками — они питаются реакцией. И помни: обращаться за помощью — не слабость.</p>
+  </details>
+  <details class="accordion">
+    <summary>Я вижу, как травят другого. Что делать?</summary>
+    <p>Не присоединяйся к насмешкам — даже молчаливое одобрение поддерживает травлю. Подойди к пострадавшему после: «я это видел, мне неприятно, ты не один». Сообщи взрослому — можно анонимно, например через форму на этом сайте.</p>
+  </details>
+</div>
+
+<div class="info-section info-parents">
+  <h2>Родителям и педагогам</h2>
+  <ul class="signs-list">
+    <li>Ребёнок не хочет идти в школу, придумывает «болезни» по утрам.</li>
+    <li>Вещи пропадают или приходят испорченными, «я просто потерял».</li>
+    <li>Резко упали оценки или интерес к учёбе.</li>
+    <li>Ребёнок стал замкнутым, перестал есть или, наоборот, «заедает» стресс.</li>
+    <li>Синяки и ссадины, о происхождении которых рассказывается неохотно и путано.</li>
+  </ul>
+  <p class="signs-note">
+    Один признак — ещё не диагноз. Но несколько вместе — это повод спокойно поговорить
+    и подключить школьного психолога. Ваша задача — не «разобраться с обидчиками»,
+    а показать ребёнку: он не один, и вы на его стороне.
+  </p>
+</div>
+
 
 <div class="help-block">
   <h3>Если сейчас опасно — не жди</h3>
@@ -311,7 +508,7 @@
 
 <script>
   // ===== НАСТРОЙКИ =====
-  const SCHOOL_NAME = 'Школа № 000'; // впиши название школы
+  const SCHOOL_NAME = 'Школа № 645'; // впиши название школы
   const API_KEY = ''; // вставь ключ ТОЛЬКО для локального теста, не коммить на GitHub!
   const API_URL = 'https://api.formtomail.ru/send';
 
