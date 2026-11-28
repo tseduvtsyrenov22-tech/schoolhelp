@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Здесь можно рассказать</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F4EF;
+    --card: #FFFFFF;
+    --accent: #2F6F63;
+    --accent-hover: #265C52;
+    --warm: #F2B84B;
+    --danger: #B4554D;
+    --text: #2D3743;
+    --muted: #7A828C;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Onest', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-top: 8px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  .school-name {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 32px auto 8px;
+    max-width: 480px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    max-width: 420px;
+    margin: 0 auto 32px;
+  }
+
+  .card {
+    background: var(--card);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    padding: 32px 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(45, 55, 67, 0.08);
+    animation: fadeUp 0.4s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card h2 {
+    text-align: center;
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+  }
+
+  .anon-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #555;
+  }
+
+  select, textarea, input[type="tel"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #E3DED6;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text);
+    background: #FDFCFA;
+  }
+
+  textarea { min-height: 140px; resize: vertical; }
+
+  textarea:focus, select:focus, input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+
+  .check input {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+
+  button:hover { background: var(--accent-hover); }
+  button:disabled { background: #9DB8B2; cursor: wait; }
+
+  .status {
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 16px;
+    display: none;
+    font-size: 0.95rem;
+  }
+  .status.success { background: #E4F0EC; color: #1F4A42; display: block; }
+  .status.error { background: #F7E5E3; color: #7A3830; display: block; }
+
+  /* Блок «Если сейчас опасно» */
+  .help-block {
+    background: #FBF3E4;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    border-radius: 16px;
+    padding: 24px 28px;
+    font-size: 0.95rem;
+  }
+
+  .help-block h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+
+  .help-block p {
+    margin: 0 0 16px;
+    color: #6B5A33;
+  }
+
+  .help-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-call {
+    flex: 1;
+    min-width: 180px;
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+  }
+  .btn-call:hover { opacity: 0.85; }
+  .btn-trust {
+    background: var(--warm);
+    color: #4A3A12;
+  }
+  .btn-emergency {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    .card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3c1.5 2.5 5 3.2 5 7.5 0 3.6-2.4 6.5-5 6.5s-5-2.9-5-6.5C7 6.2 10.5 5.5 12 3z" fill="#2F6F63" opacity="0.85"/>
+      <path d="M12 17v4M9 19h6" stroke="#2F6F63" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    Здесь можно рассказать
+  </div>
+  <div class="school-name">Школа № 000</div>
+</header>
+
+<h1>Что-то не так?</h1>
+<p class="subtitle">Ты можешь рассказать об этом здесь. Это безопасно, и это останется между нами.</p>
+
+<div class="card">
+  <h2>Расскажи о ситуации</h2>
+  <div class="anon-note">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="#7A828C" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+    Это анонимно. Мы не спрашиваем имя. Класс можно не указывать.
+  </div>
+
+  <form id="support-form">
+    <label for="grade">Класс (необязательно)</label>
+    <div class="row">
+      <div>
+        <select id="grade">
+          <option value="">— не указывать —</option>
+        </select>
+      </div>
+      <div>
+        <select id="letter">
+          <option value="">—</option>
+          <option value="А">А</option>
+          <option value="Б">Б</option>
+          <option value="В">В</option>
+          <option value="Г">Г</option>
+        </select>
+      </div>
+    </div>
+
+    <textarea id="message" placeholder="Что происходит? Расскажи всё, что считаешь важным…" required></textarea>
+
+    <label class="check">
+      <input type="checkbox" id="want_talk">
+      Хочу, чтобы куратор связался со мной лично (без публичных обсуждений в классе)
+    </label>
+
+    <label for="phone">Телефон для связи куратора (необязательно)</label>
+    <input type="tel" id="phone" placeholder="+7 (___) ___-__-__">
+
+    <button type="submit" id="submit-btn">Отправить анонимно</button>
+  </form>
+
+  <div id="status" class="status"></div>
+</div>
+
+<div class="help-block">
+  <h3>Если сейчас опасно — не жди</h3>
+  <p>Если тебе угрожают, угрожает опасность тебе или кому-то ещё — звони прямо сейчас. Это бесплатно и круглосуточно.</p>
+  <div class="help-buttons">
+    <a class="btn-call btn-trust" href="tel:88002000122">Детский телефон доверия<br>8-800-2000-122</a>
+    <a class="btn-call btn-emergency" href="tel:112">Экстренная помощь<br>112</a>
+  </div>
+</div>
+
+<footer>
+  Никто не узнает, что заявку отправила именно ты.<br>
+  Заявки читает только куратор проекта.
+</footer>
+
+<script>
+  // ===== НАСТРОЙКИ =====
+  const SCHOOL_NAME = 'Школа № 000'; // впиши название школы
+  const API_KEY = ''; // вставь ключ ТОЛЬКО для локального теста, не коммить на GitHub!
+  const API_URL = 'https://api.formtomail.ru/send';
+
+  // Заполняем список параллелей
+  const gradeSelect = document.getElementById('grade');
+  for (let i = 1; i <= 11; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = i + ' класс';
+    gradeSelect.appendChild(opt);
+  }
+
+  const form = document.getElementById('support-form');
+  const statusEl = document.getElementById('status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!API_KEY) {
+      showStatus('Это демо-версия: отправка не настроена.', true);
+      return;
+    }
+
+    const grade = gradeSelect.value;
+    const letter = document.getElementById('letter').value;
+    const message = document.getElementById('message').value.trim();
+    const wantTalk = document.getElementById('want_talk').checked;
+    const phone = document.getElementById('phone').value.trim();
+
+    if (message.length > 3000) {
+      showStatus('Текст слишком длинный — сократи, пожалуйста, до пары абзацев.', true);
+      return;
+    }
+
+    if (phone && !/^\+?7[\s(]?\d{3}[\s)]?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/.test(phone)) {
+      showStatus('Проверь номер телефона — похоже, в нём ошибка.', true);
+      return;
+    }
+
+    const classInfo = grade
+      ? (letter ? grade + ' «' + letter + '»' : grade + ' класс')
+      : 'Не указан';
+
+    const payload = {
+      title: 'Заявка: ' + SCHOOL_NAME,
+      body: {
+        'Класс': classInfo,
+        'Ситуация': message,
+        'Хочет личной связи': wantTalk ? 'Да' : 'Нет',
+        'Телефон': phone || 'Не указан'
+      }
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем…';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + API_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        showStatus('Твоя заявка принята. Спасибо за смелость — куратор её прочитает.', false);
+        form.reset();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        showStatus('Не удалось отправить. Попробуй позже: ' + (data.message || res.status), true);
+      }
+    } catch (err) {
+      showStatus('Ошибка сети. Проверь интернет и попробуй ещё раз.', true);
+      console.error(err);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Отправить анонимно';
+    }
+  });
+
+  function showStatus(text, isError) {
+    statusEl.textContent = text;
+    statusEl.className = 'status ' + (isError ? 'error' : 'success');
+  }
+</script>
+
+</body>
+</html>
+
